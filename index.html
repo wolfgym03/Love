@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Animation</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }#startBtn, #restartBtn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: red;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+#startBtn:hover, #restartBtn:hover {
+    background: darkred;
+    transform: scale(1.1);
+}
+
+#restartBtn {
+    position: absolute;
+    bottom: 40px;
+    display: none;
+}
+
+.love {
+    position: absolute;
+    color: red;
+    animation: float 4s linear forwards;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+    }
+}
+
+#finalText {
+    position: absolute;
+    font-size: 80px;
+    color: red;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 1s ease;
+    text-shadow: 0 0 20px red;
+}
+
+#finalText.show {
+    opacity: 1;
+    transform: scale(1.2);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1.1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1.1); }
+}
+
+</style>
+</head>
+<body><button id="startBtn">Start ❤️</button> <button id="restartBtn">Replay 🔁</button>
+
+<div id="finalText">CH + B</div><audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+const btn = document.getElementById("startBtn");
+const restartBtn = document.getElementById("restartBtn");
+const finalText = document.getElementById("finalText");
+const sound = document.getElementById("sound");
+
+function startAnimation() {
+    btn.style.display = "none";
+    restartBtn.style.display = "none";
+    finalText.classList.remove("show");
+
+    sound.play();
+
+    let interval = setInterval(() => {
+        for (let i = 0; i < 12; i++) {
+            let el;
+
+            if (Math.random() > 0.5) {
+                el = document.createElement("span");
+                el.className = "love";
+                el.innerText = "I LOVE YOU";
+                el.style.fontSize = (Math.random() * 20 + 15) + "px";
+            } else {
+                el = document.createElement("div");
+                el.className = "heart";
+                el.innerText = "❤️";
+            }
+
+            el.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 4000);
+        }
+    }, 200);
+
+    setTimeout(() => {
+        clearInterval(interval);
+        finalText.classList.add("show");
+        restartBtn.style.display = "block";
+    }, 4500);
+}
+
+btn.addEventListener("click", startAnimation);
+restartBtn.addEventListener("click", startAnimation);
+</script></body>
+</html>
